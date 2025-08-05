@@ -1,0 +1,8 @@
+/node_modules
+/client/node_modules
+
+*.key
+*.cert
+
+
+/server/externalResources_server

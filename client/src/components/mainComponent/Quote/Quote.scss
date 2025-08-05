@@ -1,0 +1,52 @@
+@import "../../../style/mainStyle.scss";
+@import "../../../style/mixin.scss";
+
+.quote_component {
+    @include addMainContainer($mainLightColor);
+    background-size: cover;
+    position: relative;
+    padding-top:55px;
+    padding-bottom:55px;
+
+    
+}
+
+.quote-title {
+    @include titleForComponent($fontSizeForPC, 900, $mainDarkColor);
+    margin-bottom: 2px;
+    text-shadow: -6px 1px 10px #ffffff;
+}
+
+.quote-titleRed {
+    @include titleForComponent($fontSizeForPC, 900, $fourthColor);
+    margin-top: 2px;
+}
+
+// .quoteItem {
+//     display: flex;
+//     flex-direction: row;
+//     height: 100%;
+//     width: 80%;
+//     text-align: center;
+// }
+
+@media screen and (max-width: 1280px){
+
+}
+
+@media screen and (max-width: 1024px){
+
+}
+
+@media screen and (max-width: 768px){
+
+}
+
+@media screen and (max-width: 480px){
+
+
+}
+
+@media screen and (max-width: 400px){
+
+}
