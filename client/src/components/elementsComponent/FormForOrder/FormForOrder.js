@@ -11,6 +11,8 @@ import { ButtonComponent } from "../ButtonComponents/ButtonComponnet";
 import { FormProvider, useForm } from "react-hook-form";
 import { MovingFormContext } from "../../../context/MovingFormContext";
 import { MessageComponent } from "../../elementsComponent/MessageComponent/MessageComponent";
+import { combineAddress } from "../../../function/combineAddress";
+import { companyName } from "../../../externalResources_client/mainInfo";
 
 export const FormForOrder = (props) => {
   const methods = useForm();
@@ -38,10 +40,10 @@ export const FormForOrder = (props) => {
   const [messageFormWasOpen, setMessageFormWasOpen] = useState(false);
 
   const sendOrder = methods.handleSubmit(async (data) => {
-    console.log(data);
+    // console.log(data);
     const dataForOrder = Object.assign({}, data, {
-      from: movingFromInput.display_name,
-      to: movingToInput.display_name,
+      from: combineAddress(movingFromInput),
+      to: combineAddress(movingToInput),
       serviceType: serviceType.name,
       residenceType: residenceType,
       bedroomQuantity: bedroomQuantity,
@@ -53,8 +55,9 @@ export const FormForOrder = (props) => {
       price: price,
     });
 
-    console.log(dataForOrder);
-    const endpoint = "https://localhost:8000/get_message_SendOrder";
+    // console.log(dataForOrder);
+    const endpoint = `${process.env.REACT_APP_API_URL}/get_message_SendOrder`;
+
 
     try {
       await fetch(endpoint, {
@@ -68,11 +71,13 @@ export const FormForOrder = (props) => {
           return response.json();
         })
         .then((data1) => {
-          console.log(data1);
+          // console.log(data1);
           if (data1.success === true) {
             console.log("Message Sent.");
             setThankMessage(
-              `We sincerely appreciate your decision to moving with our company! Thank you for placing your order. It means a lot to us. \n Expect a follow-up call soon to address any questions or provide updates.Warm regards, CL CARGO's team!`
+              `We sincerely appreciate your decision to moving with our company! Thank you for placing your order. 
+              It means a lot to us. \n Expect a follow-up call soon to address any questions or provide updates. 
+              Warm regards, ${companyName}'s team!`
             );
             setOpenThanksForm(true);
 
@@ -87,55 +92,55 @@ export const FormForOrder = (props) => {
   });
 
   useEffect(() => {
-    if (messageFormWasOpen) {
+    if (messageFormWasOpen === true) {
       setName("");
       setPhone("");
       setMessage("");
       setEmail("");
       dispatch({
         type: "MOVING_FROM",
-        payload: null,
+        payload: null
       });
       dispatch({
         type: "MOVING_TO",
-        payload: null,
+        payload: null
       });
       dispatch({
         type: "SERVICE_TYPE",
-        payload: null,
+        payload: null
       });
 
       dispatch({
         type: "RESIDENCE_TYPE",
-        payload: null,
+        payload: null
       });
       dispatch({
         type: "BEDROOM_QUANTITY",
-        payload: null,
+        payload: null
       });
       dispatch({
         type: "FLOOR_LEVEL",
-        payload: null,
+        payload: null
       });
       dispatch({
         type: "MOVERS",
-        payload: null,
+        payload: null
       });
       dispatch({
         type: "TRUCK_SIZE",
-        payload: null,
+        payload: null
       });
       dispatch({
         type: "HOURS",
-        payload: null,
+        payload: null
       });
       dispatch({
         type: "STORAGE",
-        payload: null,
+        payload: null
       });
       dispatch({
         type: "PRICE",
-        payload: null,
+        payload: null
       });
       setSuccess(true);
       props.setOpenOnlineForm(false);

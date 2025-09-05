@@ -10,7 +10,7 @@ export const movingFromComponent = (
     zPosition="zPosition1"
     validat={addressFrom_validation}
     className="inputFrom"
-    endpoint="https://localhost:8000/get_map_information"
+    endpoint={`${process.env.REACT_APP_API_URL}/get_map_information`}
     type="MOVING_FROM"
   />
 );
@@ -20,7 +20,7 @@ export const movingToComponent = (
     zPosition="zPosition2"
     validat={addressTo_validation}
     className="inputTo"
-    endpoint="https://localhost:8000/get_map_information"
+    endpoint={`${process.env.REACT_APP_API_URL}/get_map_information`}
     type="MOVING_TO"
   />
 );
@@ -42,5 +42,3 @@ export const serviceTypeComponentSeperatedForm = (
     classNameForList="formFormSelect"
   />
 );
-
-

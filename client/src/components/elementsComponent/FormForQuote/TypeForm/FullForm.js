@@ -25,9 +25,10 @@ export const FullForm = (props) => {
         var3: serviceType,
         var4: storage,
       };
-      const endpoint = "https://localhost:8000/get_advice";
-
-      console.log(JSON.stringify(data));
+  
+      const endpoint = `${process.env.REACT_APP_API_URL}/get_advice`;
+      
+      // console.log(JSON.stringify(data));
 
       await fetch(endpoint, {
         method: "POST",
@@ -38,7 +39,7 @@ export const FullForm = (props) => {
       })
         .then((blob) => blob.json())
         .then((data1) => {
-          console.log(data1[0]);
+          // console.log(data1[0]);
           truck = data1[0];
           movers = data1[1];
           hours = data1[2];

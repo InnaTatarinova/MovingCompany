@@ -44,12 +44,12 @@ export const FormForFullQuote = () => {
   const getEstimQuote = (e) => {
     e.preventDefault();
     if (
-      movingFromInput === null ||
-      movingToInput === null ||
+      // movingFromInput === null ||
+      // movingToInput === null ||
       serviceType === null
     ) {
       callMistakeForm(
-        "Please choose origin address, distination address and type of moving"
+        "Please choose type of moving"
       );
     } else {
       switch (selectedForm) {
@@ -92,9 +92,10 @@ export const FormForFullQuote = () => {
       var2: movers,
       var3: hours,
     };
-    const endpoint = "https://localhost:8000/get_price";
+  
+    const endpoint = `${process.env.REACT_APP_API_URL}/get_price`;
 
-    console.log(JSON.stringify(data));
+    // console.log(JSON.stringify(data));
 
     await fetch(endpoint, {
       method: "POST",
@@ -106,7 +107,7 @@ export const FormForFullQuote = () => {
     })
       .then((blob) => blob.json())
       .then((data1) => {
-        console.log(data1[0]);
+        // console.log(data1[0]);
         price = data1[0];
       })
       .catch((e) => {
@@ -180,7 +181,8 @@ export const FormForFullQuote = () => {
           </div>
         </div>
 
-        {movingFromInput && movingToInput && serviceType !== null ? (
+        {/* {movingFromInput && movingToInput && serviceType !== null ? ( */}
+        {serviceType !== null ? (
           serviceType.id === 3 ? (
             <ContactUsForDetailed text="Commercial Moving" />
           ) : serviceType.id === 4 ? (

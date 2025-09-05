@@ -18,9 +18,9 @@ export const FormForContact = (props) => {
   const [message, setMessage] = useState("");
 
   const onSubmit = methods.handleSubmit(async (data) => {
-    console.log(data);
+    // console.log(data);
 
-    const endpoint = "https://localhost:8000/get_message_ContactUs";
+  const endpoint = `${process.env.REACT_APP_API_URL}/get_message_ContactUs`; // Replace with your EC2 public IP or domain
 
     try {
       await fetch(endpoint, {
@@ -34,7 +34,7 @@ export const FormForContact = (props) => {
           return response.json();
         })
         .then((data1) => {
-          console.log(data1);
+          // console.log(data1);
           if (data1.success === true) {
             console.log("Message Sent.");
             methods.reset();

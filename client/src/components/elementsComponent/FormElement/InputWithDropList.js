@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Input } from "./Input/Input";
 import { DropDownList } from "./DropDownList";
 import "../FormForQuote/ElementsForQuote.scss";
-import { Spinner } from "react-bootstrap";
 
 //Component for Input which get information from server and call DropDownList
 
@@ -14,10 +13,7 @@ export const InputWithDropList = (props) => {
 
   const getList = async (e) => {
     setWasSelectedItem(false);
-    if (e.target.value.length > 4) {
-      // https://nominatim.openstreetmap.org/search.php?street=15+rathburn&countrycodes=ca,us&format=jsonv2&addressdetails=1
-
-      //Working code! Conect with server. Temporary turn off!!!!
+    if (e.target.value.length > 2) {
 
       let list = [];
       let bb = JSON.stringify({ keyword: e.target.value });
@@ -56,11 +52,10 @@ export const InputWithDropList = (props) => {
         value={value}
         showSpinner={showSpinner}
       />
-      {/* {showSpinner ? <Spinner className="spinnerStyle" /> : null} */}
-
+      
       {!wasSelectedItem || value !== "" ? (
         resultList.length > 0 ? (
-          //value as a props.list temporary for get info fromLocal JSON
+        
           <DropDownList
             list={resultList}
             value={value}
@@ -70,6 +65,7 @@ export const InputWithDropList = (props) => {
           />
         ) : null
       ) : null}
+      
     </div>
   );
 };

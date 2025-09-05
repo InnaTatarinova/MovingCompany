@@ -10,13 +10,18 @@
     "dev": "concurrently \"npm run server\" \"npm run client\""
   },
   "dependencies": {
+    "@babel/runtime": "^7.28.4",
+    "axios": "^1.11.0",
+    "braces": "^3.0.3",
     "concurrently": "^8.2.2",
     "cors": "^2.8.5",
-    "express": "^4.18.3",
+    "cross-spawn": "^7.0.6",
+    "express": "^5.1.0",
     "express-rate-limit": "^7.2.0",
-    "moving_company": "file:",
     "mailtrap": "^3.3.0",
-    "nodemon": "^3.1.0"
+    "moving_company": "file:",
+    "nodemon": "^3.1.0",
+    "path-to-regexp": "^8.3.0"
   },
   "devDependencies": {
     "gh-pages": "^6.1.1"

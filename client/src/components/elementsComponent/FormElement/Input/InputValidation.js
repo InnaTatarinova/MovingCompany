@@ -34,8 +34,10 @@ export const phoneNumber_validation = {
   name:"phone",
   validation: {
     required: { value: true, message: "required" },
-    pattern : { value: /^\d{3}-\d{3}-\d{4}$/, message: "phone format: xxx-xxx-xxxx"},
- 
+    pattern: {
+      value: /^(\(\d{3}\)|\d{3})[\s-]?\d{3}[\s-]?\d{4}$/,
+      message: "Accepted formats: 555-123-4567, 5551234567, (555) 123-4567, 555 123 4567"
+    },
   },
 };
 

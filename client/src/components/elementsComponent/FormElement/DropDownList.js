@@ -13,35 +13,16 @@ export const DropDownList = (props) => {
     });
 
     props.setWasSelectedItem(true);
-    props.setValue("");
+    props.setValue("  ");
   };
 
   return (
     <ul className="dropDownList">
       {props.list
-        //use filter only temporary for testing list without server. Map is permanent option
-        // .filter((listInit) => {
-        //   if (
-        //     listInit.display_name
-        //       .toLowerCase()
-        //       .replaceAll(",", "")
-        //       .replaceAll(" ", "")
-        //       .includes(
-        //         props.value
-        //           .toLowerCase()
-        //           .replaceAll(",", "")
-        //           .replaceAll(" ", "")
-        //       )
-        //   ) {
-        //     return listInit;
-        //   }
-        //   return "";
-        // })
-
-        .map((place, key) => {
+               .map((place, key) => {
           return (
             <li key={key} onClick={(event) => chooseItemFromList(event, place)}>
-              {combineAddress(place)};
+              {combineAddress(place)}
             </li>
           );
         })}
